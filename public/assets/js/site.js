@@ -18,12 +18,14 @@
   }
 
   document.querySelectorAll('pre').forEach((pre) => {
+    const code = pre.querySelector('code');
+    if (!code) return;
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'copy-code';
     button.textContent = 'Copiar';
     button.addEventListener('click', async () => {
-      await navigator.clipboard.writeText(pre.innerText);
+      await navigator.clipboard.writeText(code.textContent);
       button.textContent = 'Copiado';
       window.setTimeout(() => { button.textContent = 'Copiar'; }, 1800);
     });

@@ -124,6 +124,6 @@
     <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-php.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-json.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/glightbox@3.3.1/dist/js/glightbox.min.js" defer></script>
-    <script src="/assets/js/site.js" defer></script>
+    <script src="/assets/js/site.js?v={{ filemtime(public_path('assets/js/site.js')) }}" defer></script>
 </body>
 </html>
