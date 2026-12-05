@@ -32,6 +32,31 @@
     pre.appendChild(button);
   });
 
+  const renderMermaidDiagrams = async () => {
+    const blocks = document.querySelectorAll('[data-post-content] pre > code.language-mermaid');
+    if (blocks.length === 0) return;
+
+    const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.esm.min.mjs');
+    mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', suppressErrorRendering: true });
+    await document.fonts.ready;
+
+    for (const [index, code] of blocks.entries()) {
+      try {
+        const { svg } = await mermaid.render(`karedit-mermaid-${index}`, code.textContent);
+        const diagram = document.createElement('div');
+        diagram.className = 'mermaid-diagram';
+        diagram.innerHTML = svg;
+        code.parentElement.replaceWith(diagram);
+      } catch (error) {
+        console.warn('No se pudo renderizar un diagrama Mermaid.', error);
+      }
+    }
+  };
+
+  renderMermaidDiagrams().catch((error) => {
+    console.warn('No se pudo cargar Mermaid.', error);
+  });
+
   const search = document.getElementById('blog-search');
   const cards = [...document.querySelectorAll('[data-post-card]')];
   const noResults = document.querySelector('[data-no-results]');

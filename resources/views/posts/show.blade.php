@@ -37,7 +37,7 @@
                 </ol>
             </nav>
         @endif
-        <div class="prose-karedit mt-8">{!! $post['html'] !!}</div>
+        <div class="prose-karedit mt-8" data-post-content>{!! $post['html'] !!}</div>
         <footer class="mt-12 border-t border-zinc-200 pt-8 dark:border-zinc-700">
             <h2 class="font-mono text-lg font-semibold">Compartir</h2>
             <div class="mt-4 flex flex-wrap gap-3">

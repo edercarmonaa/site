@@ -94,6 +94,20 @@ Campos obligatorios: `title`, `date`, `category`, `summary`, `tags`. Campos opci
 
 En produccion, posts con `draft: true` o fecha futura se ocultan. En local/testing se muestran con etiqueta.
 
+### Diagramas Mermaid
+
+Agrega un bloque `mermaid` al cuerpo de cualquier publicacion en `content/posts/`.
+
+````markdown
+```mermaid
+flowchart LR
+    A[Solicitud] --> B[Laravel]
+    B --> C[Respuesta]
+```
+````
+
+El navegador carga Mermaid desde jsDelivr cuando el post contiene diagramas y los muestra como SVG. Si falla la carga o un diagrama tiene un error de sintaxis, el bloque conserva su codigo fuente.
+
 ## Tests y calidad
 
 ```bash
